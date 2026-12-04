@@ -1,0 +1,2 @@
+# Optional one-shot MTProto probe only; never install on the production worker.
+Telethon==1.45.0

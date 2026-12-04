@@ -1,0 +1,27 @@
+[Unit]
+Description=Notice translation worker
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=demo-translator
+Group=demo-translator
+WorkingDirectory=/opt/demo-translator
+EnvironmentFile=/etc/demo-translator.env
+ExecStart=/opt/demo-translator/.venv/bin/python /opt/demo-translator/app.py
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/demo-translator/data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
